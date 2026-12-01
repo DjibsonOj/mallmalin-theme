@@ -372,6 +372,40 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         if s.get('cta'): inner += '<div class="vid-cta rv"><a class="btn btn-main" href="#commander" data-order>%s</a></div>' % s['cta']
         return wrap(s, sid, head(s) + inner)
 
+    # section "bonus" : affiche d'un cadeau offert avec la commande (ex. livre PDF), très visible
+    def s_bonus(s, sid):
+        if not s.get('image'): return ''
+        css = ('<style>.bns{position:relative;display:grid;gap:22px;align-items:center;padding:16px;border-radius:26px;'
+               'background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),var(--surface) 55%);'
+               'border:2px solid color-mix(in srgb,var(--accent) 70%,transparent);animation:bnsGlow 2.6s ease-in-out infinite}'
+               '@keyframes bnsGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent),0 18px 50px rgba(0,0,0,.35)}'
+               '50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent),0 18px 60px color-mix(in srgb,var(--accent) 35%,transparent)}}'
+               '.bns-rib{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--accent2);color:#fff;'
+               'font:800 13px/1 var(--fb,Poppins),sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;'
+               'box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:2}'
+               '.bns-img{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}'
+               '.bns-img img{display:block;width:100%;height:auto;animation:bnsFloat 5s ease-in-out infinite}'
+               '@keyframes bnsFloat{50%{transform:scale(1.025)}}'
+               '.bns-img::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);'
+               'background-size:250% 100%;animation:bnsShine 4s ease-in-out infinite}@keyframes bnsShine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}'
+               '.bns-txt .h2{margin:.2em 0 .35em}.bns-val{display:inline-flex;gap:8px;align-items:baseline;margin:2px 0 14px;font-weight:700}'
+               '.bns-val s{opacity:.6;font-weight:500}.bns-val b{color:var(--accent);font-size:1.25em}'
+               '.bns ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px}.bns li{display:flex;gap:10px;align-items:flex-start}'
+               '.bns li::before{content:"\\2713";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;'
+               'background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13px}'
+               '.bns-note{font-size:13px;opacity:.75;margin-top:10px}'
+               '@media (min-width:900px){.bns{grid-template-columns:1fr 1.05fr;padding:30px;gap:40px}}'
+               '@media (prefers-reduced-motion:reduce){.bns,.bns-img img,.bns-img::after{animation:none}}</style>')
+        lis = ''.join('<li>%s</li>' % x for x in s.get('items', []))
+        val = ('<div class="bns-val"><s>%s</s><b>%s</b></div>' % (s['value_old'], s.get('value_new', 'OFFERT'))) if s.get('value_old') else ''
+        txt = ('<div class="bns-txt">%s%s<ul>%s</ul>%s%s</div>' % (
+            head(s, center=False), val, lis,
+            ('<a class="btn btn-main" href="#commander" data-order>%s</a>' % s['cta']) if s.get('cta') else '',
+            ('<p class="bns-note">%s</p>' % s['note']) if s.get('note') else ''))
+        inner = css + '<div class="bns rv">%s<figure class="bns-img"><img src="%s" alt="%s" loading="lazy" width="1000" height="1250"></figure>%s</div>' % (
+            ('<span class="bns-rib">%s</span>' % s['ribbon']) if s.get('ribbon') else '', img(s['image']), s.get('alt', ''), txt)
+        return wrap(s, sid, inner)
+
     def s_specs(s, sid):
         rows = [r for r in s.get('rows', []) if r.get('value')]
         if not rows: return ''
@@ -468,7 +502,7 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         return '    <section style="padding:0 0 clamp(40px,6vw,72px)" id="%s"><div class="wrap">%s</div></section>' % (sid, inner)
 
     R = {'trust': s_trust, 'stats': s_stats, 'marquee': s_marquee, 'problem': s_problem, 'benefits': s_benefits,
-         'showcase': s_showcase, 'video': s_video, 'demo': s_demo, 'gallery': s_gallery, 'beforeafter': s_beforeafter, 'specs': s_specs,
+         'showcase': s_showcase, 'video': s_video, 'bonus': s_bonus, 'demo': s_demo, 'gallery': s_gallery, 'beforeafter': s_beforeafter, 'specs': s_specs,
          'compare': s_compare, 'included': s_included, 'reviews': s_reviews, 'offer': s_offer, 'packs': s_packs, 'faq': s_faq, 'cta': s_cta}
 
     out_sections, nav, seen = [hero], [], {}

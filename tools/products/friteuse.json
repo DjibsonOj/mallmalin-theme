@@ -29,7 +29,7 @@
  "currency": "FCFA",
  "currency_iso": "XOF",
  "price_new_num": "35000",
- "announcement": "🎄 Spécial fêtes · Livraison GRATUITE · Paiement à la livraison · Friteuse à air SilverCrest 8 L",
+ "announcement": "🎁 OFFERT : livre PDF 300 recettes africaines · 🎄 Spécial fêtes · Livraison GRATUITE · Paiement à la livraison",
  "announcement_scroll": true,
  "seo_title": "Friteuse à air SilverCrest 8 L à hublot, 2400 W | {{ mm_new }} {{ mm_cur }} · Livraison gratuite",
  "seo_description": "Friteuse à air SilverCrest 8 L : hublot pour voir la cuisson, écran tactile 8 programmes, 2400 W, cuisson avec très peu d'huile. {{ mm_new }} {{ mm_cur }}, livraison gratuite, paiement à la livraison.",
@@ -38,7 +38,7 @@
  "ld_name": "Friteuse à air SilverCrest 8 L à hublot",
  "ld_description": "Friteuse à air SilverCrest de 8 litres, 2400 W, hublot transparent, écran tactile avec 8 programmes (frites, patate douce, crevettes, ailes de poulet, poisson, gâteau, viande, fruits secs), contrôle précis de la température, reprise après ouverture du panier, panier antiadhésif amovible.",
  "footer_note": "Livraison gratuite · Paiement à la livraison · Appel de confirmation",
- "order_note": "Livraison gratuite — paiement à la livraison, nous vous appelons pour confirmer",
+ "order_note": "<span style=\"display:flex;gap:10px;align-items:center;margin-top:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 18%,transparent);border:1.5px solid var(--accent);font-weight:600;font-size:13.5px;line-height:1.35;text-align:left\"><span style=\"font-size:22px;line-height:1\">🎁</span><span>Bonus offert : le livre PDF <b>300 recettes africaines</b>, envoyé sur WhatsApp</span></span><span style=\"display:block;margin-top:6px\">Livraison gratuite — paiement à la livraison, nous vous appelons pour confirmer</span>",
  "hero": {
   "kicker": "Friteuse à air SilverCrest · 8 L",
   "title_lines": [
@@ -52,6 +52,10 @@
    {
     "image": "hero",
     "alt": "Friteuse SilverCrest dans une cuisine de Noël"
+   },
+   {
+    "image": "bonus",
+    "alt": "Bonus offert : livre PDF 300 recettes africaines"
    },
    {
     "image": "hublot",
@@ -87,7 +91,7 @@
    }
   ],
   "cta": "Je commande ma friteuse",
-  "note": "Livraison gratuite · paiement à la livraison"
+  "note": "🎁 + Livre PDF 300 recettes africaines offert · Livraison gratuite"
  },
  "sections": [
   {
@@ -116,6 +120,24 @@
      "text": "rapide et familiale"
     }
    ]
+  },
+  {
+   "type": "bonus",
+   "nav": "Bonus",
+   "ribbon": "🎁 Offert avec votre commande",
+   "kicker": "Bonus exclusif",
+   "title": "Le livre PDF *300 recettes africaines*",
+   "intro": "Pour toute commande de la friteuse SilverCrest 8 L, nous vous offrons notre grand livre de recettes à l'air fryer.",
+   "items": [
+    "Poulet DG, alloco, accras, suya, poisson braisé, beignets…",
+    "Des recettes de chez nous, expliquées pas à pas",
+    "Adaptées à votre friteuse SilverCrest, avec très peu d'huile",
+    "Livre numérique PDF, envoyé sur WhatsApp après la livraison"
+   ],
+   "image": "bonus",
+   "alt": "Livre PDF 300 recettes africaines à l'air fryer SilverCrest, offert en bonus",
+   "cta": "Je commande et je reçois mon bonus",
+   "note": "Bonus offert pour toute commande de la friteuse."
   },
   {
    "type": "video",
@@ -369,14 +391,15 @@
    "type": "offer",
    "nav": "Offre",
    "kicker": "Offre spéciale fêtes",
-   "title": "Votre SilverCrest 8 L, *livrée gratuitement*",
+   "title": "Votre SilverCrest 8 L *+ le livre de recettes offert*",
    "text": "Commandez en quelques secondes : nous vous appelons pour confirmer votre adresse, puis vous payez à la livraison.",
    "image": "table",
    "alt": "Table de fête garnie de plats cuits à la friteuse à air",
    "items": [
     "1 friteuse à air SilverCrest 8 L à hublot",
     "Écran tactile, 8 programmes, 2400 W",
-    "Panier antiadhésif amovible"
+    "Panier antiadhésif amovible",
+    "🎁 Bonus : livre PDF 300 recettes africaines offert"
    ],
    "payment": "à la livraison, quand le colis vous est remis",
    "delivery": "gratuite, à domicile — nous vous appelons pour confirmer l'adresse",
@@ -388,6 +411,10 @@
    "nav": "Questions",
    "title": "Vos questions",
    "items": [
+    {
+     "q": "Comment je reçois le livre de recettes offert ?",
+     "a": "Après la livraison de votre friteuse, nous vous envoyons le livre PDF « 300 recettes africaines » sur WhatsApp. Vous pouvez le lire sur votre téléphone ou l'imprimer."
+    },
     {
      "q": "Faut-il de l'huile ?",
      "a": "Très peu : un filet suffit pour la plupart des plats, et certains aliments (frites surgelées, ailes marinées) cuisent même sans huile."
