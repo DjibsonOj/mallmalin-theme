@@ -172,6 +172,31 @@ def render(cfg, tpl, asset, svg, jpg, tick):
             '@keyframes lgSpin{0%%,62%%{transform:rotateY(0)}100%%{transform:rotateY(360deg)}}'
             '@media (prefers-reduced-motion:reduce){html .brand .lg-spin img{animation:none}}'
             % (sh[0], round(sh[0]*tr), sh[1], round(sh[1]*tr)))
+    # "fx": effets d'ambiance optionnels -> {"snow": true, "lights": true, "kenburns": true, "zoom": true}
+    fx = cfg.get('fx') or {}
+    if fx:
+        css = ''
+        if fx.get('snow'):   # neige légère qui tombe sur toute la page (aucun clic bloqué)
+            css += ('html::after{content:"";position:fixed;inset:-40px 0 0;z-index:40;pointer-events:none;opacity:.75;'
+                    'background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 120px,#fff 50%,transparent 51%),'
+                    'radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),'
+                    'radial-gradient(2px 2px at 60px 200px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 280px 20px,#fff 50%,transparent 51%);'
+                    'background-size:300px 240px;animation:fxSnow 14s linear infinite}'
+                    '@keyframes fxSnow{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:40px 240px,-30px 240px,20px 240px,-20px 240px,30px 240px,-10px 240px}}')
+        if fx.get('lights'):   # guirlande lumineuse qui scintille sous l'en-tête
+            css += ('html .head::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;pointer-events:none;'
+                    'background:radial-gradient(circle at 9px 4px,#ffcf5a 0 3px,transparent 4px) 0 0/72px 9px,radial-gradient(circle at 27px 4px,#e2453c 0 3px,transparent 4px) 0 0/72px 9px,'
+                    'radial-gradient(circle at 45px 4px,#5fd18b 0 3px,transparent 4px) 0 0/72px 9px,radial-gradient(circle at 63px 4px,#ffffff 0 3px,transparent 4px) 0 0/72px 9px;'
+                    'filter:drop-shadow(0 0 4px rgba(255,200,90,.8));animation:fxTw 1.6s steps(2) infinite}'
+                    '@keyframes fxTw{50%{opacity:.45}}')
+        if fx.get('kenburns'):   # l'image du haut avance doucement (effet cinéma)
+            css += ('html .h-main img{animation:fxKb 16s ease-in-out infinite alternate;transform-origin:55% 60%}'
+                    '@keyframes fxKb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,-1%)}}')
+        if fx.get('zoom'):   # les photos des sections s'animent quand elles apparaissent
+            css += ('html .sc-media img,html .prob-media img,html .offer-media img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}'
+                    'html .sc-media:not(.in) img{transform:scale(1.12)}html .sc-media.in img{transform:scale(1)}')
+        css += '@media (prefers-reduced-motion:reduce){html::after,html .head::after,html .h-main img{animation:none!important}}'
+        c['color_overrides'] += css
     # bloc final (fond = couleur du texte) : si l'accent s'y lit mal, le mot en couleur passe en accent2 ou en clair
     if style not in ('tech', 'sport'):
         try:

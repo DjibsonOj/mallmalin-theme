@@ -409,5 +409,11 @@
    "note": "Livraison gratuite · Paiement à la livraison",
    "button": "Je commande ma friteuse"
   }
- ]
+ ],
+ "fx": {
+  "snow": true,
+  "lights": true,
+  "kenburns": true,
+  "zoom": true
+ }
 }
