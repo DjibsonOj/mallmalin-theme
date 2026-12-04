@@ -121,6 +121,28 @@
    ]
   },
   {
+   "type": "problem",
+   "nav": "L'origine",
+   "kicker": "Le secret de l'Inde",
+   "title": "Pourquoi les femmes du Karnataka ont-elles *des cheveux si longs ?*",
+   "problem_title": "Et vous ?",
+   "pains": [
+    "Vos cheveux sont secs, ternes et cassent au moindre coup de peigne ?",
+    "Votre cuir chevelu gratte ou se couvre de pellicules ?",
+    "Vos longueurs ne dépassent jamais une certaine taille ?",
+    "Les défrisants, lissages et produits chimiques ont fragilisé vos cheveux ?"
+   ],
+   "solution_title": "Leur réponse : un rituel aux plantes",
+   "solution": [
+    "« Adivasi » désigne les peuples premiers de l'Inde : dans les forêts du Karnataka, près de Mysuru, des familles préparent cette huile depuis des générations",
+    "Les plantes sont cueillies, puis infusées lentement dans de grandes marmites de cuivre",
+    "Le soir, l'huile est massée sur le cuir chevelu, de mère en fille",
+    "Aujourd'hui, ce rituel arrive chez vous : votre flacon vient de Mysuru (adresse sur l'étiquette)"
+   ],
+   "image": "origine",
+   "alt": "Femmes indiennes du Karnataka préparant l'huile aux plantes dans une marmite en cuivre"
+  },
+  {
    "type": "video",
    "nav": "Le flacon",
    "kicker": "Sous tous les angles",
@@ -134,16 +156,9 @@
   },
   {
    "type": "showcase",
-   "nav": "L'origine",
+   "nav": "Ingrédients",
    "cta": "Commander",
    "items": [
-    {
-     "image": "origine",
-     "alt": "Femmes indiennes préparant l'huile aux plantes dans une marmite en cuivre",
-     "kicker": "Une tradition indienne",
-     "title": "Le secret des *longues chevelures* du Karnataka",
-     "text": "« Adivasi » désigne les peuples premiers de l'Inde. Dans les forêts du Karnataka, près de Mysuru, des familles préparent cette huile depuis des générations : les plantes sont cueillies, puis infusées lentement dans de grandes marmites de cuivre. Votre flacon vient de Mysuru, l'adresse figure sur l'étiquette."
-    },
     {
      "image": "ingredients",
      "alt": "Les ingrédients de l'huile Adivasi disposés en cercle",
