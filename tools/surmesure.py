@@ -246,6 +246,12 @@ def render(cfg, tpl, asset, svg, jpg, tick):
     chips = ''.join('<div class="chip c%d"><span class="ico">%s</span><div><b>%s</b><span>%s</span></div></div>'
                     % (i + 1, svg(ch.get('icon', 'star')), ch['title'], ch.get('text', '')) for i, ch in enumerate(hr.get('chips', [])[:2]))
     note = hr.get('note', 'Paiement à la livraison')
+    if hr.get('video'):
+        media = ('        <div class="hero-media in-hero"><div class="h-stage"><div class="h-main h-vid"><video id="hMain" src="%s" poster="%s" autoplay muted loop playsinline preload="auto" aria-label="%s" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover"></video></div>%s</div>%s</div>\n'
+                 % (asset(pref + hr['video']), img(hr.get('poster', hr['image'])), hr.get('alt', ''), chips, thumbs))
+    else:
+        media = ('        <div class="hero-media in-hero"><div class="h-stage"><div class="h-main"><img id="hMain" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"></div>%s</div>%s</div>\n'
+                 % (img(hr['image']), hr.get('alt', ''), chips, thumbs))
     hero = (
         '    <section class="hero" id="hero">\n      <div class="wrap hero-grid">\n'
         '        <div class="hero-copy">\n'
@@ -257,8 +263,7 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         + '          <div class="hero-actions in-hero"><a class="btn btn-main" href="#commander" data-order id="heroOrder">%s%s</a>'
           '<span class="hero-note">%s%s</span></div>\n' % (hr.get('cta', 'Commander maintenant'), ARROW, tick, note)
         + '        </div>\n'
-        '        <div class="hero-media in-hero"><div class="h-stage"><div class="h-main"><img id="hMain" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"></div>%s</div>%s</div>\n'
-        % (img(hr['image']), hr.get('alt', ''), chips, thumbs)
+        + media
         + '      </div>\n    </section>')
 
     # ───────── SECTIONS ─────────

@@ -19,8 +19,7 @@
   "toran": true,
   "mandala": true,
   "paisley": true,
-  "zoom": true,
-  "float": true
+  "zoom": true
  },
  "layout": "landing-adivasi",
  "brand": "Adivasi",
@@ -54,43 +53,11 @@
   ],
   "sub": "Leur secret : l'huile Adivasi aux 108 plantes, préparée à Mysuru (Inde) selon un rituel transmis de mère en fille. Aujourd'hui, ce soin naturel arrive chez vous.",
   "image": "hero.png",
-  "alt": "Flacon d'huile capillaire Adivasi aux plantes",
-  "gallery": [
-   {
-    "image": "hero.png",
-    "alt": "Huile Adivasi"
-   },
-   {
-    "image": "ingredients",
-    "alt": "Les ingrédients de l'huile Adivasi"
-   },
-   {
-    "image": "couple",
-    "alt": "Couple indien avec l'huile Adivasi"
-   },
-   {
-    "image": "usage",
-    "alt": "Massage du cuir chevelu à l'huile Adivasi"
-   },
-   {
-    "image": "origine",
-    "alt": "Préparation traditionnelle de l'huile en Inde"
-   }
-  ],
-  "chips": [
-   {
-    "icon": "leaf",
-    "title": "108 plantes",
-    "text": "recette traditionnelle"
-   },
-   {
-    "icon": "pin",
-    "title": "Made in India",
-    "text": "Mysuru, Karnataka"
-   }
-  ],
+  "alt": "Flacon d'huile Adivasi qui tourne à 360° entouré de ses ingrédients",
   "cta": "Je commande mon huile",
-  "note": "Livraison gratuite · paiement à la livraison"
+  "note": "Livraison gratuite · paiement à la livraison",
+  "video": "360.mp4",
+  "poster": "360-poster"
  },
  "sections": [
   {
@@ -141,18 +108,6 @@
    ],
    "image": "origine",
    "alt": "Femmes indiennes du Karnataka préparant l'huile aux plantes dans une marmite en cuivre"
-  },
-  {
-   "type": "video",
-   "nav": "Le flacon",
-   "kicker": "Sous tous les angles",
-   "title": "Le flacon *et ses plantes*",
-   "intro": "Hibiscus, neem, aloe vera, lait de coco, amla… découvrez ce que contient chaque flacon d'huile Adivasi.",
-   "video": "360",
-   "poster": "360-poster",
-   "ratio": "9/16",
-   "alt": "Flacon d'huile Adivasi qui tourne à 360° entouré de ses ingrédients",
-   "cta": "Je commande mon huile"
   },
   {
    "type": "showcase",
