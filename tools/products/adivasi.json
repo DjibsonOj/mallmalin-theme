@@ -1,7 +1,7 @@
 {
  "template": "surmesure",
  "style": "beaute",
- "hero_layout": "split",
+ "hero_layout": "centered",
  "hero_fit": "contain",
  "font_body": "Poppins",
  "colors": {
@@ -47,12 +47,12 @@
  "footer_note": "Livraison gratuite · Paiement à la livraison · Appel de confirmation",
  "order_note": "Livraison gratuite — paiement à la livraison, nous vous appelons pour confirmer",
  "hero": {
-  "kicker": "🌿 Rituel capillaire d'Inde",
+  "kicker": "🌿 Le secret de l'Inde",
   "title_lines": [
-   "L'huile Adivasi",
-   "*aux 108 plantes.*"
+   "Pourquoi les femmes du Karnataka",
+   "*ont-elles des cheveux si longs ?*"
   ],
-  "sub": "Préparée en Inde, dans la région de Mysuru (Karnataka), selon une recette traditionnelle transmise de génération en génération. Un soin naturel qui nourrit vos cheveux et votre cuir chevelu.",
+  "sub": "Leur secret : l'huile Adivasi aux 108 plantes, préparée à Mysuru (Inde) selon un rituel transmis de mère en fille. Aujourd'hui, ce soin naturel arrive chez vous.",
   "image": "hero.png",
   "alt": "Flacon d'huile capillaire Adivasi aux plantes",
   "gallery": [
@@ -123,9 +123,9 @@
   {
    "type": "problem",
    "nav": "L'origine",
-   "kicker": "Le secret de l'Inde",
-   "title": "Pourquoi les femmes du Karnataka ont-elles *des cheveux si longs ?*",
-   "problem_title": "Et vous ?",
+   "kicker": "Et vous ?",
+   "title": "Vos cheveux *vous ressemblent-ils ?*",
+   "problem_title": "Vous vous reconnaissez ?",
    "pains": [
     "Vos cheveux sont secs, ternes et cassent au moindre coup de peigne ?",
     "Votre cuir chevelu gratte ou se couvre de pellicules ?",
