@@ -221,6 +221,11 @@ def render(cfg, tpl, asset, svg, jpg, tick):
             css += 'html body{background-image:url("data:image/svg+xml,%s");background-size:120px 120px}' % pz
         css += '@media (prefers-reduced-motion:reduce){html::after,html .head::after,html .h-main img,html .h-stage::before{animation:none!important}}'
         c['color_overrides'] += css
+    if (cfg.get('hero') or {}).get('video'):   # vidéo du haut (verticale 9:16) : affichée en entier, sans recadrage
+        c['color_overrides'] += ('html .h-main.h-vid{aspect-ratio:9/16!important;width:min(78%,340px);margin:0 auto;'
+                                 'border-radius:999px 999px var(--r) var(--r);background:#f3f2f4;box-shadow:0 22px 40px -18px rgba(60,25,5,.35)}'
+                                 'html .h-main.h-vid video{object-fit:contain!important}'
+                                 'html .hero-media.in-hero{margin-bottom:26px}')
     # bloc final (fond = couleur du texte) : si l'accent s'y lit mal, le mot en couleur passe en accent2 ou en clair
     if style not in ('tech', 'sport'):
         try:
