@@ -226,6 +226,10 @@ def render(cfg, tpl, asset, svg, jpg, tick):
                                  'border-radius:999px 999px var(--r) var(--r);background:#f3f2f4;box-shadow:0 22px 40px -18px rgba(60,25,5,.35)}'
                                  'html .h-main.h-vid video{object-fit:contain!important}'
                                  'html .hero-media.in-hero{margin-bottom:26px}')
+        if (cfg.get('hero') or {}).get('video_blend'):   # fond blanc de la vidéo fondu dans la page : le produit tourne directement dans le cercle
+            c['color_overrides'] += ('html .h-main.h-vid{background:#fff!important;border-radius:0!important;box-shadow:none!important;mix-blend-mode:multiply}'
+                                     'html .hero-media.in-hero{animation:none!important;transform:none!important;opacity:1!important}'
+                                     'html .h-stage::before{-webkit-mask-image:radial-gradient(circle,transparent 30%,#000 47%);mask-image:radial-gradient(circle,transparent 30%,#000 47%)}')
     # bloc final (fond = couleur du texte) : si l'accent s'y lit mal, le mot en couleur passe en accent2 ou en clair
     if style not in ('tech', 'sport'):
         try:

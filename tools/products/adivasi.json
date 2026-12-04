@@ -56,8 +56,9 @@
   "alt": "Flacon d'huile Adivasi qui tourne à 360° entouré de ses ingrédients",
   "cta": "Je commande mon huile",
   "note": "Livraison gratuite · paiement à la livraison",
-  "video": "360.mp4",
-  "poster": "360-poster"
+  "video": "360w.mp4",
+  "poster": "360w-poster",
+  "video_blend": true
  },
  "sections": [
   {
