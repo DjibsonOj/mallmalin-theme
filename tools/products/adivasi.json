@@ -1,0 +1,364 @@
+{
+ "template": "surmesure",
+ "style": "beaute",
+ "hero_layout": "split",
+ "hero_fit": "contain",
+ "font_body": "Poppins",
+ "colors": {
+  "bg": "#fbf3e3",
+  "surface": "#fffaf0",
+  "ink": "#3b1510",
+  "muted": "#7a5544",
+  "line": "rgba(59,21,16,.13)",
+  "accent": "#c4531a",
+  "accent-ink": "#ffffff",
+  "accent2": "#2f6e3a"
+ },
+ "round_buttons": true,
+ "fx": {
+  "toran": true,
+  "mandala": true,
+  "paisley": true,
+  "zoom": true,
+  "float": true
+ },
+ "layout": "landing-adivasi",
+ "brand": "Adivasi",
+ "logo_file": "ab-adivasi-logo.png",
+ "logo_wide": true,
+ "logo_adapt": false,
+ "logo_pill": false,
+ "favicon_file": "ab-adivasi-favicon.png",
+ "img": "ab-adivasi-",
+ "price_new": "9 900",
+ "price_old": "15 000",
+ "save_pct": "34",
+ "currency": "FCFA",
+ "currency_iso": "XOF",
+ "price_new_num": "9900",
+ "announcement": "🌿 Huile Adivasi d'origine indienne · 108 plantes ayurvédiques · Livraison GRATUITE · Paiement à la livraison",
+ "announcement_scroll": true,
+ "seo_title": "Huile Adivasi aux 108 plantes – huile capillaire ayurvédique d'Inde | {{ mm_new }} {{ mm_cur }} · Livraison gratuite",
+ "seo_description": "Huile capillaire Adivasi, préparée en Inde (Karnataka) selon une recette traditionnelle aux plantes : bhringraj, brahmi, neem, hibiscus, aloe vera, lait de coco. Nourrit les cheveux et le cuir chevelu. {{ mm_new }} {{ mm_cur }}, livraison gratuite, paiement à la livraison.",
+ "og_title": "Huile Adivasi : le rituel capillaire indien aux 108 plantes",
+ "og_description": "Recette traditionnelle du Karnataka, en Inde. Livraison gratuite, paiement à la livraison.",
+ "ld_name": "Huile capillaire Adivasi aux plantes ayurvédiques",
+ "ld_description": "Huile capillaire traditionnelle d'Inde (Mysuru, Karnataka) à base de lait de coco, bhringraj, aloe vera, neem, brahmi, hibiscus, tulsi, feuilles de curry, henné, jatamansi et ratanjot. À appliquer sur le cuir chevelu, laisser poser la nuit, rincer le matin, 3 fois par semaine.",
+ "footer_note": "Livraison gratuite · Paiement à la livraison · Appel de confirmation",
+ "order_note": "Livraison gratuite — paiement à la livraison, nous vous appelons pour confirmer",
+ "hero": {
+  "kicker": "🌿 Rituel capillaire d'Inde",
+  "title_lines": [
+   "L'huile Adivasi",
+   "*aux 108 plantes.*"
+  ],
+  "sub": "Préparée en Inde, dans la région de Mysuru (Karnataka), selon une recette traditionnelle transmise de génération en génération. Un soin naturel qui nourrit vos cheveux et votre cuir chevelu.",
+  "image": "hero.png",
+  "alt": "Flacon d'huile capillaire Adivasi aux plantes",
+  "gallery": [
+   {
+    "image": "hero.png",
+    "alt": "Huile Adivasi"
+   },
+   {
+    "image": "ingredients",
+    "alt": "Les ingrédients de l'huile Adivasi"
+   },
+   {
+    "image": "couple",
+    "alt": "Couple indien avec l'huile Adivasi"
+   },
+   {
+    "image": "usage",
+    "alt": "Massage du cuir chevelu à l'huile Adivasi"
+   },
+   {
+    "image": "origine",
+    "alt": "Préparation traditionnelle de l'huile en Inde"
+   }
+  ],
+  "chips": [
+   {
+    "icon": "leaf",
+    "title": "108 plantes",
+    "text": "recette traditionnelle"
+   },
+   {
+    "icon": "pin",
+    "title": "Made in India",
+    "text": "Mysuru, Karnataka"
+   }
+  ],
+  "cta": "Je commande mon huile",
+  "note": "Livraison gratuite · paiement à la livraison"
+ },
+ "sections": [
+  {
+   "type": "trust",
+   "round": true,
+   "card": true,
+   "items": [
+    {
+     "icon": "truck",
+     "title": "Livraison gratuite",
+     "text": "chez vous ou au travail"
+    },
+    {
+     "icon": "cash",
+     "title": "Paiement à la livraison",
+     "text": "rien à payer en ligne"
+    },
+    {
+     "icon": "pin",
+     "title": "Origine Inde",
+     "text": "Mysuru, Karnataka"
+    },
+    {
+     "icon": "leaf",
+     "title": "Plantes naturelles",
+     "text": "recette ayurvédique"
+    }
+   ]
+  },
+  {
+   "type": "video",
+   "nav": "Le flacon",
+   "kicker": "Sous tous les angles",
+   "title": "Le flacon *et ses plantes*",
+   "intro": "Hibiscus, neem, aloe vera, lait de coco, amla… découvrez ce que contient chaque flacon d'huile Adivasi.",
+   "video": "360",
+   "poster": "360-poster",
+   "ratio": "9/16",
+   "alt": "Flacon d'huile Adivasi qui tourne à 360° entouré de ses ingrédients",
+   "cta": "Je commande mon huile"
+  },
+  {
+   "type": "showcase",
+   "nav": "L'origine",
+   "cta": "Commander",
+   "items": [
+    {
+     "image": "origine",
+     "alt": "Femmes indiennes préparant l'huile aux plantes dans une marmite en cuivre",
+     "kicker": "Une tradition indienne",
+     "title": "Le secret des *longues chevelures* du Karnataka",
+     "text": "« Adivasi » désigne les peuples premiers de l'Inde. Dans les forêts du Karnataka, près de Mysuru, des familles préparent cette huile depuis des générations : les plantes sont cueillies, puis infusées lentement dans de grandes marmites de cuivre. Votre flacon vient de Mysuru, l'adresse figure sur l'étiquette."
+    },
+    {
+     "image": "ingredients",
+     "alt": "Les ingrédients de l'huile Adivasi disposés en cercle",
+     "kicker": "Les ingrédients",
+     "title": "Ce qu'il y a *dans votre huile*",
+     "text": "Lait de coco, bhringraj, aloe vera, neem, brahmi, hibiscus, tulsi, feuilles de curry, henné, jatamansi et ratanjot : des plantes utilisées depuis des siècles en ayurvéda, la médecine traditionnelle indienne, pour prendre soin des cheveux."
+    },
+    {
+     "image": "usage",
+     "alt": "Une mère masse le cuir chevelu de sa fille avec l'huile",
+     "kicker": "Le rituel",
+     "title": "Le massage *de mère en fille*",
+     "text": "En Inde, l'huile se masse sur le cuir chevelu du bout des doigts, en petits cercles, souvent le soir. Un moment de douceur qui détend et prépare les cheveux à la nuit."
+    },
+    {
+     "image": "couple",
+     "alt": "Couple indien tenant l'huile Adivasi",
+     "kicker": "Pour elle et pour lui",
+     "title": "Pour *tous les types de cheveux*",
+     "text": "Femmes et hommes, cheveux lisses, bouclés, crépus, tressés ou en locks : l'huile Adivasi s'utilise sur tous les cheveux, en soin du cuir chevelu et des longueurs."
+    }
+   ]
+  },
+  {
+   "type": "benefits",
+   "kicker": "Les plantes",
+   "title": "Les plantes *et leur rôle traditionnel*",
+   "columns": 3,
+   "items": [
+    {
+     "icon": "leaf",
+     "title": "Bhringraj",
+     "text": "Appelée « reine des cheveux » en ayurvéda, utilisée traditionnellement pour fortifier la chevelure."
+    },
+    {
+     "icon": "sparkle",
+     "title": "Hibiscus",
+     "text": "Ses fleurs sont utilisées en Inde pour adoucir les cheveux et leur donner de l'éclat."
+    },
+    {
+     "icon": "shield",
+     "title": "Neem",
+     "text": "Plante purifiante, utilisée pour garder un cuir chevelu propre et sain."
+    },
+    {
+     "icon": "heart",
+     "title": "Aloe vera & lait de coco",
+     "text": "Pour hydrater et nourrir les longueurs, et laisser les cheveux doux."
+    },
+    {
+     "icon": "star",
+     "title": "Brahmi & tulsi",
+     "text": "Deux plantes réputées pour apaiser le cuir chevelu."
+    },
+    {
+     "icon": "feather",
+     "title": "Henné & curry",
+     "text": "Le henné gaine la fibre, les feuilles de curry sont un secret de beauté du sud de l'Inde."
+    }
+   ]
+  },
+  {
+   "type": "demo",
+   "nav": "Utilisation",
+   "kicker": "Mode d'emploi",
+   "title": "Le rituel en *3 gestes*",
+   "steps": [
+    {
+     "title": "Appliquez le soir",
+     "text": "Secouez le flacon, puis appliquez l'huile directement sur le cuir chevelu, raie par raie.",
+     "image": "produit"
+    },
+    {
+     "title": "Massez 5 minutes",
+     "text": "Massez du bout des doigts, en petits cercles, puis répartissez le reste sur les longueurs.",
+     "image": "usage"
+    },
+    {
+     "title": "Laissez poser la nuit",
+     "text": "Gardez l'huile toute la nuit, puis lavez vos cheveux le lendemain matin. À faire 3 fois par semaine.",
+     "image": "homme"
+    }
+   ]
+  },
+  {
+   "type": "timeline",
+   "kicker": "Patience et régularité",
+   "title": "À quoi *vous attendre*",
+   "items": [
+    {
+     "when": "2 sem.",
+     "title": "Un cuir chevelu plus confortable",
+     "text": "Le massage et les plantes apaisent le cuir chevelu. Les cheveux sont plus doux au toucher."
+    },
+    {
+     "when": "1 mois",
+     "title": "Des cheveux mieux nourris",
+     "text": "Les longueurs paraissent plus souples, plus brillantes et plus faciles à coiffer."
+    },
+    {
+     "when": "3 mois",
+     "title": "Une routine installée",
+     "text": "Votre chevelure profite d'un entretien régulier, comme dans les familles indiennes."
+    },
+    {
+     "when": "6 mois",
+     "title": "Le conseil du fabricant",
+     "text": "L'étiquette recommande d'utiliser l'huile régulièrement pendant 6 mois pour de bons résultats."
+    }
+   ],
+   "note": "Chaque chevelure est différente : les résultats varient selon les personnes, la régularité et l'état de départ des cheveux."
+  },
+  {
+   "type": "specs",
+   "nav": "Détails",
+   "kicker": "En détail",
+   "title": "Caractéristiques",
+   "image": "produit",
+   "alt": "Flacon d'huile Adivasi sur fond blanc",
+   "rows": [
+    {
+     "label": "Produit",
+     "value": "Huile capillaire Adivasi aux plantes"
+    },
+    {
+     "label": "Origine",
+     "value": "Mysuru, Karnataka (Inde)"
+    },
+    {
+     "label": "Ingrédients",
+     "value": "Lait de coco, bhringraj, aloe vera, neem, brahmi, hibiscus, tulsi, feuilles de curry, henné, jatamansi, ratanjot…"
+    },
+    {
+     "label": "Utilisation",
+     "value": "3 fois par semaine, laisser poser la nuit, laver le matin"
+    },
+    {
+     "label": "Pour qui",
+     "value": "Femmes et hommes, tous types de cheveux"
+    },
+    {
+     "label": "Conseil",
+     "value": "Secouer avant emploi (dépôt naturel de plantes au fond)"
+    }
+   ]
+  },
+  {
+   "type": "reviews",
+   "title": "Ils l'ont reçue",
+   "items": []
+  },
+  {
+   "type": "offer",
+   "nav": "Offre",
+   "kicker": "Votre commande",
+   "title": "Votre huile Adivasi, *livrée gratuitement*",
+   "text": "Commandez en quelques secondes : nous vous appelons pour confirmer votre adresse, puis vous payez à la livraison.",
+   "image": "homme",
+   "alt": "Homme indien tenant l'huile Adivasi",
+   "items": [
+    "1 flacon d'huile capillaire Adivasi",
+    "Recette traditionnelle aux plantes d'Inde",
+    "Mode d'emploi en français"
+   ],
+   "payment": "à la livraison, quand le colis vous est remis",
+   "delivery": "gratuite, à domicile — nous vous appelons pour confirmer l'adresse",
+   "ends_at": "",
+   "cta": "Commander — payer à la livraison"
+  },
+  {
+   "type": "faq",
+   "nav": "Questions",
+   "title": "Vos questions",
+   "items": [
+    {
+     "q": "D'où vient cette huile ?",
+     "a": "Elle est fabriquée en Inde, à Mysuru dans l'État du Karnataka (l'adresse figure sur l'étiquette), selon une recette traditionnelle à base de plantes."
+    },
+    {
+     "q": "Comment l'utiliser ?",
+     "a": "Le soir, appliquez l'huile sur le cuir chevelu, massez 5 minutes, laissez poser toute la nuit et lavez vos cheveux le lendemain matin. 3 fois par semaine."
+    },
+    {
+     "q": "Au bout de combien de temps voit-on un résultat ?",
+     "a": "Les cheveux sont plus doux dès les premières semaines. Pour la chevelure, il faut de la régularité : le fabricant conseille 6 mois d'utilisation. Les résultats varient selon chaque personne."
+    },
+    {
+     "q": "Est-ce que ça fait repousser les cheveux ?",
+     "a": "Nous ne promettons pas de miracle. L'huile Adivasi est un soin traditionnel qui nourrit les cheveux et le cuir chevelu. En cas de chute importante ou de calvitie, demandez l'avis d'un médecin ou d'un dermatologue."
+    },
+    {
+     "q": "Pourquoi y a-t-il un dépôt au fond du flacon ?",
+     "a": "C'est normal : ce sont des particules de plantes. Secouez bien le flacon avant chaque utilisation."
+    },
+    {
+     "q": "Convient-elle aux cheveux crépus et aux tresses ?",
+     "a": "Oui, elle s'utilise sur tous les types de cheveux, y compris crépus, tressés ou en locks. Appliquez-la entre les tresses, directement sur le cuir chevelu."
+    },
+    {
+     "q": "Faut-il faire un test avant ?",
+     "a": "Oui, comme pour tout produit aux plantes : appliquez une petite quantité derrière l'oreille et attendez 24 h avant la première utilisation."
+    },
+    {
+     "q": "Combien coûte la livraison ?",
+     "a": "La livraison est gratuite et vous payez à la réception du colis."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Offrez à vos cheveux",
+   "em": "le rituel des familles indiennes.",
+   "text": "Une huile aux plantes, préparée en Inde selon une recette transmise de génération en génération.",
+   "note": "Livraison gratuite · Paiement à la livraison",
+   "button": "Je commande mon huile"
+  }
+ ]
+}

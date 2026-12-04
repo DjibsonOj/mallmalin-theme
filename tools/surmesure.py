@@ -195,7 +195,31 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         if fx.get('zoom'):   # les photos des sections s'animent quand elles apparaissent
             css += ('html .sc-media img,html .prob-media img,html .offer-media img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}'
                     'html .sc-media:not(.in) img{transform:scale(1.12)}html .sc-media.in img{transform:scale(1)}')
-        css += '@media (prefers-reduced-motion:reduce){html::after,html .head::after,html .h-main img{animation:none!important}}'
+        if fx.get('float'):   # le produit du haut flotte doucement, avec une ombre qui respire (effet 3D)
+            css += ('html .h-main img{animation:fxFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(60,25,5,.28))}'
+                    '@keyframes fxFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}')
+        if fx.get('toran'):   # guirlande de fleurs de souci (toran indien) sous l'en-tête, qui ondule doucement
+            css += ('html .head::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:22px;pointer-events:none;'
+                    'background:radial-gradient(circle at 14px 9px,#f6a01a 0 7px,#e07b0c 7.5px 8.5px,transparent 9px) 0 0/28px 22px repeat-x,'
+                    'radial-gradient(ellipse 5px 9px at 14px 15px,#2f7a3a 0 100%,transparent 0) 14px 2px/56px 22px repeat-x;'
+                    'filter:drop-shadow(0 2px 2px rgba(80,30,0,.35));animation:fxToran 4s ease-in-out infinite;transform-origin:top}'
+                    '@keyframes fxToran{50%{transform:scaleY(1.12) translateY(1px)}}')
+        if fx.get('mandala'):   # grand mandala doré qui tourne lentement derrière l'image du haut
+            m = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%23c99a3b' stroke-width='1.2' opacity='.55'>"
+                 + ''.join("<ellipse cx='100' cy='50' rx='13' ry='40' transform='rotate(%d 100 100)'/>" % a for a in range(0, 360, 30))
+                 + ''.join("<ellipse cx='100' cy='70' rx='8' ry='26' transform='rotate(%d 100 100)'/>" % a for a in range(15, 360, 30))
+                 + "<circle cx='100' cy='100' r='96'/><circle cx='100' cy='100' r='88' stroke-dasharray='2 5'/><circle cx='100' cy='100' r='22'/><circle cx='100' cy='100' r='12'/></g></svg>")
+            css += ('html .h-stage{position:relative;overflow:visible}html .h-stage::before{content:"";position:absolute;left:50%%;top:46%%;width:132%%;aspect-ratio:1;'
+                    'transform:translate(-50%%,-50%%);background:url("data:image/svg+xml,%s") center/contain no-repeat;z-index:0;pointer-events:none;'
+                    'animation:fxMand 60s linear infinite}@keyframes fxMand{to{transform:translate(-50%%,-50%%) rotate(360deg)}}'
+                    'html .h-stage>*{position:relative;z-index:1}' % m)
+        if fx.get('paisley'):   # motif indien très discret en fond de page
+            pz = ("<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23b8862b' stroke-width='1' opacity='.13'>"
+                  "<path d='M30 70c-14-4-18-22-6-30 10-7 26-2 28 12 2 12-8 22-20 20'/><circle cx='34' cy='52' r='4'/>"
+                  "<path d='M90 110c-14-4-18-22-6-30 10-7 26-2 28 12 2 12-8 22-20 20' transform='rotate(180 92 96)'/><circle cx='88' cy='96' r='4'/>"
+                  "<path d='M60 10l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z'/></g></svg>")
+            css += 'html body{background-image:url("data:image/svg+xml,%s");background-size:120px 120px}' % pz
+        css += '@media (prefers-reduced-motion:reduce){html::after,html .head::after,html .h-main img,html .h-stage::before{animation:none!important}}'
         c['color_overrides'] += css
     # bloc final (fond = couleur du texte) : si l'accent s'y lit mal, le mot en couleur passe en accent2 ou en clair
     if style not in ('tech', 'sport'):
@@ -406,6 +430,24 @@ def render(cfg, tpl, asset, svg, jpg, tick):
             ('<span class="bns-rib">%s</span>' % s['ribbon']) if s.get('ribbon') else '', img(s['image']), s.get('alt', ''), txt)
         return wrap(s, sid, inner)
 
+    # section "timeline" : à quoi s'attendre, étape par étape (délais réalistes, sans promesse)
+    def s_timeline(s, sid):
+        its = s.get('items', [])
+        if not its: return ''
+        css = ('<style>.tl{list-style:none;margin:0;padding:0;display:grid;gap:14px;position:relative}'
+               '.tl::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}'
+               '.tl li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}'
+               '.tl-dot{width:56px;height:56px;border-radius:50%%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--accent);'
+               'font-weight:800;font-size:13px;line-height:1.05;text-align:center;color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.08);z-index:1}'
+               '.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}'
+               '.tl-card b{display:block;font-size:16px;margin-bottom:3px}.tl-card p{margin:0;color:var(--muted);font-size:14.5px}'
+               '.tl-note{margin:18px 0 0;font-size:13px;color:var(--muted);text-align:center}'
+               '@media (min-width:900px){.tl{grid-template-columns:repeat(%d,1fr);gap:18px}.tl::before{left:8%%;right:8%%;top:27px;bottom:auto;width:auto;height:2px;'
+               'background:linear-gradient(90deg,var(--accent),var(--accent2))}.tl li{grid-template-columns:1fr;justify-items:center;text-align:center}}</style>' % len(its))
+        lis = ''.join('<li class="rv"><span class="tl-dot">%s</span><div class="tl-card"><b>%s</b><p>%s</p></div></li>' % (x['when'], x['title'], x['text']) for x in its)
+        note = ('<p class="tl-note">%s</p>' % s['note']) if s.get('note') else ''
+        return wrap(s, sid, css + head(s) + '<ol class="tl">%s</ol>%s' % (lis, note))
+
     def s_specs(s, sid):
         rows = [r for r in s.get('rows', []) if r.get('value')]
         if not rows: return ''
@@ -502,7 +544,7 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         return '    <section style="padding:0 0 clamp(40px,6vw,72px)" id="%s"><div class="wrap">%s</div></section>' % (sid, inner)
 
     R = {'trust': s_trust, 'stats': s_stats, 'marquee': s_marquee, 'problem': s_problem, 'benefits': s_benefits,
-         'showcase': s_showcase, 'video': s_video, 'bonus': s_bonus, 'demo': s_demo, 'gallery': s_gallery, 'beforeafter': s_beforeafter, 'specs': s_specs,
+         'showcase': s_showcase, 'video': s_video, 'bonus': s_bonus, 'timeline': s_timeline, 'demo': s_demo, 'gallery': s_gallery, 'beforeafter': s_beforeafter, 'specs': s_specs,
          'compare': s_compare, 'included': s_included, 'reviews': s_reviews, 'offer': s_offer, 'packs': s_packs, 'faq': s_faq, 'cta': s_cta}
 
     out_sections, nav, seen = [hero], [], {}
