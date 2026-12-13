@@ -1,0 +1,411 @@
+{
+ "template": "surmesure",
+ "style": "sante",
+ "hero_layout": "split",
+ "hero_fit": "cover",
+ "font": "Poppins",
+ "font_body": "Poppins",
+ "colors": {
+  "bg": "#f2f6fb",
+  "surface": "#ffffff",
+  "ink": "#0b1f3a",
+  "muted": "#55657e",
+  "line": "rgba(11,31,58,.12)",
+  "accent": "#1f6bff",
+  "accent-ink": "#ffffff",
+  "accent2": "#e8a317"
+ },
+ "round_buttons": true,
+ "fx": {
+  "lights": true,
+  "zoom": true
+ },
+ "layout": "landing-tensiometre",
+ "brand": "Besting",
+ "logo_file": "mm-tensio-logo.png",
+ "logo_wide": true,
+ "logo_adapt": false,
+ "logo_pill": false,
+ "favicon_file": "mm-tensio-favicon.png",
+ "img": "mm-tensio-",
+ "price_new": "250 000",
+ "price_old": "380 000",
+ "save_pct": "34",
+ "currency": "GNF",
+ "currency_iso": "GNF",
+ "price_new_num": "250000",
+ "deal": {
+  "icon": "gift",
+  "title": "Offre de fin d'année : −34 %",
+  "text": "Ce prix s'arrête le 31 décembre à minuit."
+ },
+ "announcement": "🎁 Offre de fin d'année jusqu'au 31 décembre · Livraison GRATUITE partout à Conakry · Paiement à la livraison",
+ "announcement_scroll": true,
+ "seo_title": "Tensiomètre poignet Besting™ à voix en français – Conakry, Guinée | {{ mm_new }} {{ mm_cur }} · Livraison gratuite",
+ "seo_description": "Tensiomètre électronique de poignet Besting™ : il mesure la tension artérielle et le pouls en un bouton et annonce le résultat à voix haute en français. Écran LED, rechargeable, mémoire 2 × 99 mesures. {{ mm_new }} {{ mm_cur }} à Conakry, livraison gratuite, paiement à la livraison.",
+ "og_title": "Besting™ : le tensiomètre qui vous dit votre tension en français",
+ "og_description": "Offre de fin d'année jusqu'au 31 décembre. Livraison gratuite à Conakry, paiement à la livraison.",
+ "ld_name": "Tensiomètre électronique de poignet Besting™ à annonce vocale",
+ "ld_description": "Tensiomètre automatique de poignet : mesure de la tension artérielle (systolique, diastolique) et du pouls en un seul bouton, annonce vocale des résultats en français, écran LED lumineux, batterie lithium rechargeable par câble USB-C (fourni), mémoire de 2 utilisateurs × 99 mesures, arrêt automatique, boîte de rangement incluse. Boîtier 9 × 8,5 cm.",
+ "footer_note": "Livraison gratuite à Conakry · Paiement à la livraison · Appel de confirmation",
+ "order_note": "Livraison gratuite à Conakry — paiement à la livraison, nous vous appelons pour confirmer",
+ "hero": {
+  "kicker": "🎁 Offre de fin d'année",
+  "title_lines": [
+   "Il prend votre tension…",
+   "*et vous la dit en français.*"
+  ],
+  "sub": "Un bouton, 30 secondes, et Besting™ annonce le résultat à voix haute. Plus besoin de faire la queue à la pharmacie ni de plisser les yeux : votre tension et celle de vos parents, contrôlées à la maison.",
+  "image": "hero",
+  "alt": "Tensiomètre de poignet Besting à écran LED, sur fond bleu nuit illuminé",
+  "cta": "Je profite de l'offre",
+  "note": "Livraison gratuite à Conakry · paiement à la livraison",
+  "ends_at": "2026-12-31T23:59:59Z",
+  "ends_label": "Fin de l'offre dans",
+  "gallery": [
+   {
+    "image": "hero",
+    "alt": "Tensiomètre Besting à écran LED"
+   },
+   {
+    "image": "produit",
+    "alt": "Écran LED : tension systolique, diastolique et pouls"
+   },
+   {
+    "image": "poignet",
+    "alt": "Tensiomètre fixé au poignet"
+   },
+   {
+    "image": "sac",
+    "alt": "Tensiomètre léger, rangé à côté d'un sac à main"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "type": "trust",
+   "round": true,
+   "card": true,
+   "items": [
+    {
+     "icon": "truck",
+     "title": "Livraison gratuite",
+     "text": "partout à Conakry"
+    },
+    {
+     "icon": "cash",
+     "title": "Paiement à la livraison",
+     "text": "rien à payer en ligne"
+    },
+    {
+     "icon": "volume",
+     "title": "Voix en français",
+     "text": "il annonce le résultat"
+    },
+    {
+     "icon": "gift",
+     "title": "Cadeau idéal",
+     "text": "pour papa et maman"
+    }
+   ]
+  },
+  {
+   "type": "problem",
+   "nav": "Pourquoi",
+   "kicker": "Mieux vaut prévenir que guérir",
+   "title": "La tension *ne prévient pas.*",
+   "problem_title": "Aujourd'hui, à Conakry…",
+   "pains": [
+    "Pour une simple mesure, il faut aller à la pharmacie ou au centre de santé… et attendre",
+    "Avec les embouteillages, on remet à demain, puis on oublie",
+    "Une tension élevée peut ne donner aucun signe pendant longtemps",
+    "Vos parents vieillissent, et vous ne savez pas où en est leur tension"
+   ],
+   "solution_title": "Avec Besting™, à la maison",
+   "solution": [
+    "Vous mesurez votre tension quand vous voulez : le matin, le soir, au bureau",
+    "La voix vous lit le résultat : même sans lunettes, tout le monde comprend",
+    "La mémoire garde 99 mesures par personne : vous montrez l'historique à votre médecin",
+    "Toute la famille surveille sa santé, sans déplacement ni file d'attente"
+   ],
+   "image": "papa",
+   "image_ratio": "4/5",
+   "alt": "Homme âgé en boubou mesurant sa tension avec le tensiomètre de poignet à la maison"
+  },
+  {
+   "type": "showcase",
+   "nav": "Avantages",
+   "cta": "Commander",
+   "items": [
+    {
+     "image": "voix",
+     "alt": "Grand-mère écoutant le tensiomètre annoncer son résultat, avec sa petite-fille",
+     "kicker": "Il parle français",
+     "title": "Le résultat *lu à voix haute*",
+     "text": "Plus besoin de déchiffrer de petits chiffres : Besting™ annonce votre tension et votre pouls en français, clairement. C'est l'appareil idéal pour les parents et les grands-parents qui voient mal ou qui n'aiment pas la technologie."
+    },
+    {
+     "image": "cadeau",
+     "alt": "Fils offrant le tensiomètre en cadeau à sa mère pour les fêtes, dans un salon à Conakry",
+     "kicker": "Le cadeau des fêtes",
+     "title": "Ils ont pris soin de vous. *À votre tour.*",
+     "text": "Vos parents ont passé leur vie à veiller sur vous. Pour ces fêtes de fin d'année, offrez-leur un cadeau qui compte vraiment : la tranquillité de surveiller leur tension chaque jour, chez eux. La mémoire 2 utilisateurs permet à papa et maman de suivre chacun leurs propres mesures."
+    },
+    {
+     "image": "sac",
+     "alt": "Tensiomètre léger posé à côté d'un sac à main, de clés et de son câble de charge",
+     "kicker": "Léger et sans fil",
+     "title": "Partout avec vous, *sans piles*",
+     "text": "Pas de tuyau, pas de brassard encombrant : le boîtier tient au poignet comme une montre et se glisse dans un sac. La batterie se recharge avec le câble USB-C fourni : fini les piles à racheter."
+    }
+   ]
+  },
+  {
+   "type": "benefits",
+   "kicker": "Tout ce qu'il fait",
+   "title": "Simple pour vous, *complet pour votre santé*",
+   "columns": 3,
+   "items": [
+    {
+     "icon": "volume",
+     "title": "Annonce vocale en français",
+     "text": "Le résultat est lu à voix haute, en plus de s'afficher."
+    },
+    {
+     "icon": "sparkle",
+     "title": "Grand écran LED",
+     "text": "Chiffres blancs lumineux, lisibles même le soir."
+    },
+    {
+     "icon": "pulse",
+     "title": "Tension + pouls",
+     "text": "Tension systolique, diastolique et battements par minute."
+    },
+    {
+     "icon": "users",
+     "title": "2 utilisateurs × 99 mesures",
+     "text": "Chacun garde son historique, à montrer au médecin."
+    },
+    {
+     "icon": "battery",
+     "title": "Rechargeable USB-C",
+     "text": "Batterie lithium intégrée, câble de charge fourni."
+    },
+    {
+     "icon": "box",
+     "title": "Boîte de rangement",
+     "text": "Pour le protéger et l'emporter en voyage."
+    }
+   ]
+  },
+  {
+   "type": "demo",
+   "nav": "Utilisation",
+   "kicker": "Mode d'emploi",
+   "title": "Votre tension en *3 gestes*",
+   "steps": [
+    {
+     "title": "Attachez le bracelet",
+     "text": "Fermez le bracelet sur le poignet gauche, l'écran vers vous, à un doigt de la main.",
+     "image": "poignet"
+    },
+    {
+     "title": "Appuyez sur le bouton",
+     "text": "Asseyez-vous, posez le coude sur la table, poignet à hauteur du cœur, et appuyez sur le bouton unique.",
+     "image": "papa"
+    },
+    {
+     "title": "Écoutez le résultat",
+     "text": "Restez immobile et silencieux quelques secondes : l'appareil affiche puis annonce votre tension et votre pouls.",
+     "image": "voix"
+    }
+   ]
+  },
+  {
+   "type": "compare",
+   "nav": "Comparatif",
+   "kicker": "Comparatif",
+   "title": "Besting™ *ou la pharmacie ?*",
+   "columns": [
+    "Besting™ à la maison",
+    "Pharmacie / centre de santé"
+   ],
+   "highlight": 1,
+   "rows": [
+    {
+     "label": "Mesure quand vous voulez, de jour comme de nuit",
+     "values": [
+      "Oui",
+      "Non"
+     ]
+    },
+    {
+     "label": "Sans déplacement ni embouteillage",
+     "values": [
+      "Oui",
+      "Non"
+     ]
+    },
+    {
+     "label": "Sans file d'attente",
+     "values": [
+      "Oui",
+      "Non"
+     ]
+    },
+    {
+     "label": "Historique de vos 99 dernières mesures",
+     "values": [
+      "Oui",
+      "Non"
+     ]
+    },
+    {
+     "label": "Toute la famille peut l'utiliser",
+     "values": [
+      "Oui",
+      "Non"
+     ]
+    },
+    {
+     "label": "Payé une seule fois",
+     "values": [
+      "Oui",
+      "Non"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "showcase",
+   "items": [
+    {
+     "image": "couple",
+     "alt": "Couple de personnes âgées souriant en mesurant la tension avec le tensiomètre de poignet",
+     "kicker": "Pour toute la famille",
+     "title": "Un geste par jour, *l'esprit tranquille*",
+     "text": "Hommes et femmes, jeunes actifs stressés ou parents âgés : un contrôle régulier à la maison vous aide à suivre votre tension dans le temps et à en parler avec votre médecin, chiffres à l'appui."
+    }
+   ]
+  },
+  {
+   "type": "specs",
+   "nav": "Détails",
+   "kicker": "En détail",
+   "title": "Caractéristiques",
+   "image": "taille",
+   "alt": "Dimensions du tensiomètre : 9 cm × 8,5 cm",
+   "rows": [
+    {
+     "label": "Produit",
+     "value": "Tensiomètre électronique de poignet Besting™"
+    },
+    {
+     "label": "Mesures",
+     "value": "Tension systolique, diastolique et pouls"
+    },
+    {
+     "label": "Voix",
+     "value": "Annonce des résultats en français"
+    },
+    {
+     "label": "Écran",
+     "value": "LED lumineux, chiffres blancs"
+    },
+    {
+     "label": "Mémoire",
+     "value": "2 utilisateurs × 99 mesures"
+    },
+    {
+     "label": "Alimentation",
+     "value": "Batterie lithium rechargeable, câble USB-C fourni"
+    },
+    {
+     "label": "Utilisation",
+     "value": "Un seul bouton, arrêt automatique"
+    },
+    {
+     "label": "Boîtier",
+     "value": "9 × 8,5 cm, léger"
+    },
+    {
+     "label": "Dans la boîte",
+     "value": "Tensiomètre, câble de charge, boîte de rangement"
+    }
+   ]
+  },
+  {
+   "type": "reviews",
+   "title": "Ils l'ont reçu",
+   "items": []
+  },
+  {
+   "type": "offer",
+   "nav": "Offre",
+   "kicker": "🎁 Offre de fin d'année",
+   "title": "Votre Besting™, *−34 % jusqu'au 31 décembre*",
+   "text": "C'est le moment de vous équiper, ou de faire plaisir à vos parents pour les fêtes. Après le 31 décembre à minuit, le prix remonte à 380 000 GNF.",
+   "image": "cadeau",
+   "alt": "Tensiomètre offert en cadeau de fin d'année",
+   "items": [
+    "1 tensiomètre de poignet Besting™ à voix en français",
+    "1 câble de charge USB-C",
+    "1 boîte de rangement",
+    "Livraison gratuite partout à Conakry"
+   ],
+   "payment": "à la livraison, quand le colis vous est remis",
+   "delivery": "gratuite à Conakry — nous vous appelons pour confirmer l'adresse",
+   "ends_at": "2026-12-31T23:59:59Z",
+   "ends_label": "L'offre se termine dans",
+   "cta": "Je commande à −34 %"
+  },
+  {
+   "type": "faq",
+   "nav": "Questions",
+   "title": "Vos questions",
+   "items": [
+    {
+     "q": "Est-ce qu'il parle vraiment français ?",
+     "a": "Oui. Après chaque mesure, l'appareil annonce à voix haute votre tension et votre pouls en français, en plus de les afficher sur l'écran."
+    },
+    {
+     "q": "Est-ce difficile à utiliser pour une personne âgée ?",
+     "a": "Non : il n'y a qu'un seul bouton. On attache le bracelet, on appuie, et l'appareil fait le reste. La voix lit le résultat, donc pas besoin de bien voir les chiffres."
+    },
+    {
+     "q": "Faut-il acheter des piles ?",
+     "a": "Non. La batterie est rechargeable avec le câble USB-C fourni, comme un téléphone."
+    },
+    {
+     "q": "Deux personnes peuvent-elles l'utiliser ?",
+     "a": "Oui. La mémoire est séparée pour 2 utilisateurs, avec 99 mesures chacun : idéal pour un couple ou pour papa et maman."
+    },
+    {
+     "q": "Comment bien prendre sa tension ?",
+     "a": "Asseyez-vous au calme 5 minutes, posez le coude sur une table, gardez le poignet à hauteur du cœur, ne bougez pas et ne parlez pas pendant la mesure. Mesurez de préférence à la même heure chaque jour."
+    },
+    {
+     "q": "Remplace-t-il le médecin ?",
+     "a": "Non. Le tensiomètre vous aide à suivre votre tension à la maison. Si vos chiffres sont souvent élevés ou si vous avez un doute, montrez votre historique à votre médecin : lui seul peut poser un diagnostic et adapter un traitement."
+    },
+    {
+     "q": "Jusqu'à quand dure l'offre ?",
+     "a": "Le prix de 250 000 GNF au lieu de 380 000 GNF est valable jusqu'au 31 décembre 2026 à minuit."
+    },
+    {
+     "q": "Comment se passe la livraison ?",
+     "a": "Vous commandez en quelques secondes, nous vous appelons pour confirmer votre adresse, puis nous livrons gratuitement partout à Conakry. Vous payez à la réception du colis."
+    }
+   ]
+  },
+  {
+   "type": "cta",
+   "title": "Cette fin d'année,",
+   "em": "offrez la santé à ceux que vous aimez.",
+   "text": "250 000 GNF au lieu de 380 000 GNF, jusqu'au 31 décembre seulement.",
+   "note": "Livraison gratuite à Conakry · Paiement à la livraison",
+   "button": "Je profite de l'offre"
+  }
+ ],
+ "css": "@media (min-width:900px){html .hero h1{font-size:clamp(40px,4.4vw,62px)}}"
+}
