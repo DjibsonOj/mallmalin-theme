@@ -172,6 +172,69 @@ def render(cfg, tpl, asset, svg, jpg, tick):
             '@keyframes lgSpin{0%%,62%%{transform:rotateY(0)}100%%{transform:rotateY(360deg)}}'
             '@media (prefers-reduced-motion:reduce){html .brand .lg-spin img{animation:none}}'
             % (sh[0], round(sh[0]*tr), sh[1], round(sh[1]*tr)))
+    # "fx": effets d'ambiance optionnels -> {"snow": true, "lights": true, "kenburns": true, "zoom": true}
+    fx = cfg.get('fx') or {}
+    if fx:
+        css = ''
+        if fx.get('snow'):   # neige légère qui tombe sur toute la page (aucun clic bloqué)
+            css += ('html::after{content:"";position:fixed;inset:-40px 0 0;z-index:40;pointer-events:none;opacity:.75;'
+                    'background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90px 120px,#fff 50%,transparent 51%),'
+                    'radial-gradient(2.5px 2.5px at 160px 60px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 230px 170px,#fff 50%,transparent 51%),'
+                    'radial-gradient(2px 2px at 60px 200px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 280px 20px,#fff 50%,transparent 51%);'
+                    'background-size:300px 240px;animation:fxSnow 14s linear infinite}'
+                    '@keyframes fxSnow{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:40px 240px,-30px 240px,20px 240px,-20px 240px,30px 240px,-10px 240px}}')
+        if fx.get('lights'):   # guirlande lumineuse qui scintille sous l'en-tête
+            css += ('html .head::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:9px;pointer-events:none;'
+                    'background:radial-gradient(circle at 9px 4px,#ffcf5a 0 3px,transparent 4px) 0 0/72px 9px,radial-gradient(circle at 27px 4px,#e2453c 0 3px,transparent 4px) 0 0/72px 9px,'
+                    'radial-gradient(circle at 45px 4px,#5fd18b 0 3px,transparent 4px) 0 0/72px 9px,radial-gradient(circle at 63px 4px,#ffffff 0 3px,transparent 4px) 0 0/72px 9px;'
+                    'filter:drop-shadow(0 0 4px rgba(255,200,90,.8));animation:fxTw 1.6s steps(2) infinite}'
+                    '@keyframes fxTw{50%{opacity:.45}}')
+        if fx.get('kenburns'):   # l'image du haut avance doucement (effet cinéma)
+            css += ('html .h-main img{animation:fxKb 16s ease-in-out infinite alternate;transform-origin:55% 60%}'
+                    '@keyframes fxKb{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,-1%)}}')
+        if fx.get('zoom'):   # les photos des sections s'animent quand elles apparaissent
+            css += ('html .sc-media img,html .prob-media img,html .offer-media img{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}'
+                    'html .sc-media:not(.in) img{transform:scale(1.12)}html .sc-media.in img{transform:scale(1)}')
+        if fx.get('float'):   # le produit du haut flotte doucement, avec une ombre qui respire (effet 3D)
+            css += ('html .h-main img{animation:fxFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 22px rgba(60,25,5,.28))}'
+                    '@keyframes fxFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}')
+        if fx.get('toran'):   # guirlande de fleurs de souci (toran indien) sous l'en-tête, qui ondule doucement
+            css += ('html .head::after{content:"";position:absolute;left:0;right:0;bottom:-16px;height:22px;pointer-events:none;'
+                    'background:radial-gradient(circle at 14px 9px,#f6a01a 0 7px,#e07b0c 7.5px 8.5px,transparent 9px) 0 0/28px 22px repeat-x,'
+                    'radial-gradient(ellipse 5px 9px at 14px 15px,#2f7a3a 0 100%,transparent 0) 14px 2px/56px 22px repeat-x;'
+                    'filter:drop-shadow(0 2px 2px rgba(80,30,0,.35));animation:fxToran 4s ease-in-out infinite;transform-origin:top}'
+                    '@keyframes fxToran{50%{transform:scaleY(1.12) translateY(1px)}}')
+        if fx.get('mandala'):   # grand mandala doré qui tourne lentement derrière l'image du haut
+            m = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%23c99a3b' stroke-width='1.2' opacity='.55'>"
+                 + ''.join("<ellipse cx='100' cy='50' rx='13' ry='40' transform='rotate(%d 100 100)'/>" % a for a in range(0, 360, 30))
+                 + ''.join("<ellipse cx='100' cy='70' rx='8' ry='26' transform='rotate(%d 100 100)'/>" % a for a in range(15, 360, 30))
+                 + "<circle cx='100' cy='100' r='96'/><circle cx='100' cy='100' r='88' stroke-dasharray='2 5'/><circle cx='100' cy='100' r='22'/><circle cx='100' cy='100' r='12'/></g></svg>")
+            css += ('html .h-stage{position:relative;overflow:visible}html .h-stage::before{content:"";position:absolute;left:50%%;top:46%%;width:132%%;aspect-ratio:1;'
+                    'transform:translate(-50%%,-50%%);background:url("data:image/svg+xml,%s") center/contain no-repeat;z-index:0;pointer-events:none;'
+                    'animation:fxMand 60s linear infinite}@keyframes fxMand{to{transform:translate(-50%%,-50%%) rotate(360deg)}}'
+                    'html .h-stage>*{position:relative;z-index:1}' % m)
+        if fx.get('paisley'):   # motif indien très discret en fond de page
+            pz = ("<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23b8862b' stroke-width='1' opacity='.13'>"
+                  "<path d='M30 70c-14-4-18-22-6-30 10-7 26-2 28 12 2 12-8 22-20 20'/><circle cx='34' cy='52' r='4'/>"
+                  "<path d='M90 110c-14-4-18-22-6-30 10-7 26-2 28 12 2 12-8 22-20 20' transform='rotate(180 92 96)'/><circle cx='88' cy='96' r='4'/>"
+                  "<path d='M60 10l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z'/></g></svg>")
+            css += 'html body{background-image:url("data:image/svg+xml,%s");background-size:120px 120px}' % pz
+        css += '@media (prefers-reduced-motion:reduce){html::after,html .head::after,html .h-main img,html .h-stage::before{animation:none!important}}'
+        c['color_overrides'] += css
+    if cfg.get('css'):   # retouches CSS propres à un produit (ex. taille du titre)
+        c['color_overrides'] += cfg['css']
+    if (cfg.get('hero') or {}).get('video'):   # vidéo du haut (verticale 9:16) : affichée en entier, sans recadrage
+        c['color_overrides'] += ('html .h-main.h-vid{aspect-ratio:9/16!important;width:min(78%,340px);margin:0 auto;'
+                                 'border-radius:999px 999px var(--r) var(--r);background:#f3f2f4;box-shadow:0 22px 40px -18px rgba(60,25,5,.35)}'
+                                 'html .h-main.h-vid video{object-fit:contain!important}'
+                                 'html .hero-media.in-hero{margin-bottom:26px}'
+                                 'html .hero-snd{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink,#fff);font:700 15px/1 Poppins,system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px -6px rgba(0,0,0,.5);animation:sndPulse 1.6s ease-in-out infinite}'
+                                 'html .hero-snd.on{animation:none;background:rgba(0,0,0,.6);color:#fff;padding:9px 14px;font-size:13px}'
+                                 '@keyframes sndPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}50%{box-shadow:0 0 0 12px transparent}}')
+        if (cfg.get('hero') or {}).get('video_blend'):   # fond blanc de la vidéo fondu dans la page : le produit tourne directement dans le cercle
+            c['color_overrides'] += ('html .h-main.h-vid{background:#fff!important;border-radius:0!important;box-shadow:none!important;mix-blend-mode:multiply}'
+                                     'html .hero-media.in-hero{animation:none!important;transform:none!important;opacity:1!important}'
+                                     'html .h-stage::before{-webkit-mask-image:radial-gradient(circle,transparent 30%,#000 47%);mask-image:radial-gradient(circle,transparent 30%,#000 47%)}')
     # bloc final (fond = couleur du texte) : si l'accent s'y lit mal, le mot en couleur passe en accent2 ou en clair
     if style not in ('tech', 'sport'):
         try:
@@ -197,6 +260,15 @@ def render(cfg, tpl, asset, svg, jpg, tick):
     chips = ''.join('<div class="chip c%d"><span class="ico">%s</span><div><b>%s</b><span>%s</span></div></div>'
                     % (i + 1, svg(ch.get('icon', 'star')), ch['title'], ch.get('text', '')) for i, ch in enumerate(hr.get('chips', [])[:2]))
     note = hr.get('note', 'Paiement à la livraison')
+    if hr.get('video'):
+        snd = ('<button type="button" class="vid-snd hero-snd" aria-label="Activer le son" '
+               'onclick="event.stopPropagation();var v=this.parentNode.querySelector(\'video\');v.muted=!v.muted;if(!v.muted){v.volume=1;v.currentTime=0;v.play()}'
+               'this.classList.toggle(\'on\',!v.muted);this.innerHTML=v.muted?\'&#128263; Activer le son\':\'&#128266; Couper le son\'">&#128263; Activer le son</button><script>document.addEventListener(\'click\',function(e){if(e.target.closest&&e.target.closest(\'[data-age-ok]\')){var b=document.querySelector(\'.hero-snd\'),v=document.getElementById(\'hMain\');if(b&&v&&v.muted)b.click()}},true)</script>') if hr.get('sound') else ''
+        media = ('        <div class="hero-media in-hero"><div class="h-stage"><div class="h-main h-vid"><video id="hMain" src="%s" poster="%s" autoplay muted loop playsinline preload="auto" aria-label="%s" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover"></video>%s</div>%s</div>%s</div>\n'
+                 % (asset(pref + hr['video']), img(hr.get('poster', hr['image'])), hr.get('alt', ''), snd, chips, thumbs))
+    else:
+        media = ('        <div class="hero-media in-hero"><div class="h-stage"><div class="h-main"><img id="hMain" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"></div>%s</div>%s</div>\n'
+                 % (img(hr['image']), hr.get('alt', ''), chips, thumbs))
     hero = (
         '    <section class="hero" id="hero">\n      <div class="wrap hero-grid">\n'
         '        <div class="hero-copy">\n'
@@ -207,9 +279,12 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         + (('          %s\n' % deal(' in-hero')) if dl.get('title') else '')
         + '          <div class="hero-actions in-hero"><a class="btn btn-main" href="#commander" data-order id="heroOrder">%s%s</a>'
           '<span class="hero-note">%s%s</span></div>\n' % (hr.get('cta', 'Commander maintenant'), ARROW, tick, note)
+        + (('          <div class="countdown hero-cd in-hero" data-ends="%s">%s<div class="cd">%s</div></div>\n'
+            % (hr['ends_at'], hr.get('ends_label', 'L’offre se termine dans'),
+               ''.join('<span data-u>00<small>%s</small></span>' % u for u in ('jours', 'h', 'min', 's'))))
+           if hr.get('ends_at') else '')   # compte à rebours uniquement avec une vraie date de fin
         + '        </div>\n'
-        '        <div class="hero-media in-hero"><div class="h-stage"><div class="h-main"><img id="hMain" src="%s" alt="%s" width="1000" height="1000" fetchpriority="high"></div>%s</div>%s</div>\n'
-        % (img(hr['image']), hr.get('alt', ''), chips, thumbs)
+        + media
         + '      </div>\n    </section>')
 
     # ───────── SECTIONS ─────────
@@ -323,6 +398,12 @@ def render(cfg, tpl, asset, svg, jpg, tick):
                  % (img(b['image']), b.get('label', 'Avant'), img(a['image']), a.get('label', 'Après'), b.get('label', 'Avant'), a.get('label', 'Après')))
         return wrap(s, sid, head(s) + inner)
 
+    # "sound": true -> bouton « Activer le son » (la vidéo démarre toujours en muet)
+    SOUND_BTN = ('<button type="button" class="vid-snd" aria-label="Activer le son" style="position:absolute;right:12px;top:12px;z-index:3;'
+                 'display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:0;border-radius:999px;background:rgba(0,0,0,.62);'
+                 'color:#fff;font:600 13px/1 Poppins,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)" '
+                 'onclick="event.stopPropagation();var v=this.parentNode.querySelector(\'video\');v.muted=!v.muted;if(!v.muted){v.volume=1;v.play()}'
+                 'this.innerHTML=v.muted?\'&#128263; Activer le son\':\'&#128266; Couper le son\'">&#128263; Activer le son</button>')
     def s_video(s, sid):
         v = s.get('video', '').strip()
         if not v: return ''
@@ -336,10 +417,62 @@ def render(cfg, tpl, asset, svg, jpg, tick):
             vertical = False
         vstyle = ' style="max-width:min(440px,100%)"' if vertical else ''
         inner = ('<figure class="vid rv"%s><video src="%s"%s muted loop playsinline preload="none" aria-label="%s"%s></video>'
-                 '<button type="button" class="vid-btn" aria-label="Lecture / pause"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></button>%s</figure>'
-                 % (vstyle, src, poster, s.get('alt', 'Vidéo du produit'), (' style="aspect-ratio:%s"' % ratio) if ratio else '', ('<figcaption>%s</figcaption>' % s['caption']) if s.get('caption') else ''))
+                 '<button type="button" class="vid-btn" aria-label="Lecture / pause"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></button>%s%s</figure>'
+                 % (vstyle, src, poster, s.get('alt', 'Vidéo du produit'), (' style="aspect-ratio:%s"' % ratio) if ratio else '', ('<figcaption>%s</figcaption>' % s['caption']) if s.get('caption') else '', SOUND_BTN if s.get('sound') else ''))
         if s.get('cta'): inner += '<div class="vid-cta rv"><a class="btn btn-main" href="#commander" data-order>%s</a></div>' % s['cta']
         return wrap(s, sid, head(s) + inner)
+
+    # section "bonus" : affiche d'un cadeau offert avec la commande (ex. livre PDF), très visible
+    def s_bonus(s, sid):
+        if not s.get('image'): return ''
+        css = ('<style>.bns{position:relative;display:grid;gap:22px;align-items:center;padding:16px;border-radius:26px;'
+               'background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),var(--surface) 55%);'
+               'border:2px solid color-mix(in srgb,var(--accent) 70%,transparent);animation:bnsGlow 2.6s ease-in-out infinite}'
+               '@keyframes bnsGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent),0 18px 50px rgba(0,0,0,.35)}'
+               '50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 0%,transparent),0 18px 60px color-mix(in srgb,var(--accent) 35%,transparent)}}'
+               '.bns-rib{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--accent2);color:#fff;'
+               'font:800 13px/1 var(--fb,Poppins),sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:999px;'
+               'box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:2}'
+               '.bns-img{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}'
+               '.bns-img img{display:block;width:100%;height:auto;animation:bnsFloat 5s ease-in-out infinite}'
+               '@keyframes bnsFloat{50%{transform:scale(1.025)}}'
+               '.bns-img::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%);'
+               'background-size:250% 100%;animation:bnsShine 4s ease-in-out infinite}@keyframes bnsShine{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}'
+               '.bns-txt .h2{margin:.2em 0 .35em}.bns-val{display:inline-flex;gap:8px;align-items:baseline;margin:2px 0 14px;font-weight:700}'
+               '.bns-val s{opacity:.6;font-weight:500}.bns-val b{color:var(--accent);font-size:1.25em}'
+               '.bns ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px}.bns li{display:flex;gap:10px;align-items:flex-start}'
+               '.bns li::before{content:"\\2713";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;'
+               'background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13px}'
+               '.bns-note{font-size:13px;opacity:.75;margin-top:10px}'
+               '@media (min-width:900px){.bns{grid-template-columns:1fr 1.05fr;padding:30px;gap:40px}}'
+               '@media (prefers-reduced-motion:reduce){.bns,.bns-img img,.bns-img::after{animation:none}}</style>')
+        lis = ''.join('<li>%s</li>' % x for x in s.get('items', []))
+        val = ('<div class="bns-val"><s>%s</s><b>%s</b></div>' % (s['value_old'], s.get('value_new', 'OFFERT'))) if s.get('value_old') else ''
+        txt = ('<div class="bns-txt">%s%s<ul>%s</ul>%s%s</div>' % (
+            head(s, center=False), val, lis,
+            ('<a class="btn btn-main" href="#commander" data-order>%s</a>' % s['cta']) if s.get('cta') else '',
+            ('<p class="bns-note">%s</p>' % s['note']) if s.get('note') else ''))
+        inner = css + '<div class="bns rv">%s<figure class="bns-img"><img src="%s" alt="%s" loading="lazy" width="1000" height="1250"></figure>%s</div>' % (
+            ('<span class="bns-rib">%s</span>' % s['ribbon']) if s.get('ribbon') else '', img(s['image']), s.get('alt', ''), txt)
+        return wrap(s, sid, inner)
+
+    # section "timeline" : à quoi s'attendre, étape par étape (délais réalistes, sans promesse)
+    def s_timeline(s, sid):
+        its = s.get('items', [])
+        if not its: return ''
+        css = ('<style>.tl{list-style:none;margin:0;padding:0;display:grid;gap:14px;position:relative}'
+               '.tl::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}'
+               '.tl li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}'
+               '.tl-dot{width:56px;height:56px;border-radius:50%%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--accent);'
+               'font-weight:800;font-size:13px;line-height:1.05;text-align:center;color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.08);z-index:1}'
+               '.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}'
+               '.tl-card b{display:block;font-size:16px;margin-bottom:3px}.tl-card p{margin:0;color:var(--muted);font-size:14.5px}'
+               '.tl-note{margin:18px 0 0;font-size:13px;color:var(--muted);text-align:center}'
+               '@media (min-width:900px){.tl{grid-template-columns:repeat(%d,1fr);gap:18px}.tl::before{left:8%%;right:8%%;top:27px;bottom:auto;width:auto;height:2px;'
+               'background:linear-gradient(90deg,var(--accent),var(--accent2))}.tl li{grid-template-columns:1fr;justify-items:center;text-align:center}}</style>' % len(its))
+        lis = ''.join('<li class="rv"><span class="tl-dot">%s</span><div class="tl-card"><b>%s</b><p>%s</p></div></li>' % (x['when'], x['title'], x['text']) for x in its)
+        note = ('<p class="tl-note">%s</p>' % s['note']) if s.get('note') else ''
+        return wrap(s, sid, css + head(s) + '<ol class="tl">%s</ol>%s' % (lis, note))
 
     def s_specs(s, sid):
         rows = [r for r in s.get('rows', []) if r.get('value')]
@@ -437,7 +570,7 @@ def render(cfg, tpl, asset, svg, jpg, tick):
         return '    <section style="padding:0 0 clamp(40px,6vw,72px)" id="%s"><div class="wrap">%s</div></section>' % (sid, inner)
 
     R = {'trust': s_trust, 'stats': s_stats, 'marquee': s_marquee, 'problem': s_problem, 'benefits': s_benefits,
-         'showcase': s_showcase, 'video': s_video, 'demo': s_demo, 'gallery': s_gallery, 'beforeafter': s_beforeafter, 'specs': s_specs,
+         'showcase': s_showcase, 'video': s_video, 'bonus': s_bonus, 'timeline': s_timeline, 'demo': s_demo, 'gallery': s_gallery, 'beforeafter': s_beforeafter, 'specs': s_specs,
          'compare': s_compare, 'included': s_included, 'reviews': s_reviews, 'offer': s_offer, 'packs': s_packs, 'faq': s_faq, 'cta': s_cta}
 
     out_sections, nav, seen = [hero], [], {}

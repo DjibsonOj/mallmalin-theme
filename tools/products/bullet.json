@@ -47,39 +47,12 @@
   ],
   "sub": "Bulletzir est un mini masseur vibrant au format de poche : 10 modes de vibration, rechargeable par USB, étanche et silencieux. Livraison payante, réglée à la livraison.",
   "image": "duo",
-  "alt": "Mini masseur vibrant Bulletzir arc-en-ciel métallisé",
-  "gallery": [
-   {
-    "image": "duo",
-    "alt": "Mini masseur vibrant Bulletzir"
-   },
-   {
-    "image": "modes",
-    "alt": "Les 10 modes de vibration"
-   },
-   {
-    "image": "recharge",
-    "alt": "Recharge USB"
-   },
-   {
-    "image": "etanche",
-    "alt": "Mini masseur étanche"
-   }
-  ],
-  "chips": [
-   {
-    "icon": "music",
-    "title": "10 modes",
-    "text": "de vibration"
-   },
-   {
-    "icon": "battery",
-    "title": "Rechargeable",
-    "text": "par USB"
-   }
-  ],
+  "alt": "Vidéo de présentation du mini masseur Bulletzir",
   "cta": "Commander discrètement",
-  "note": "Livraison payante · paiement à la livraison"
+  "note": "Livraison payante · paiement à la livraison",
+  "video": "video.mp4",
+  "poster": "video-poster",
+  "sound": true
  },
  "sections": [
   {
@@ -297,5 +270,6 @@
    "note": "Réservé aux adultes · Colis neutre",
    "button": "Commander discrètement"
   }
- ]
+ ],
+ "css": "html .h-main.h-vid{border-radius:22px!important;background:#000!important}"
 }
